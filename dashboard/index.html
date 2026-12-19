@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookLeaf Royalty Dashboard</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2320;--mute:#6b746f;--line:#e3e1d9;--accent:#1f5f4a;--green:#1f7a4d;--yellow:#a8740a;--red:#b3362b;--grey:#6b746f}
+@media(prefers-color-scheme:dark){:root{--bg:#121613;--card:#1b211d;--ink:#ecefeb;--mute:#9aa59f;--line:#2b332e;--accent:#58b894;--green:#5cc08a;--yellow:#e0a93a;--red:#ef7b6f;--grey:#9aa59f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 10px}main{max-width:1100px;margin:0 auto;padding:20px}
+select,input,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px}.grid .card{margin:0}
+.k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.v{font-size:24px;font-weight:650}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-size:12px;text-transform:uppercase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.grey{color:var(--grey)}
+tr.click{cursor:pointer}tr.click:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0 0}
+.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute)}a.back{cursor:pointer;color:var(--accent)}
+</style></head><body>
+<header><h1>BookLeaf Royalty Dashboard</h1>
+<div class="row"><label class="mute">Signed in as <select id="who"></select></label><label class="mute">As of <input type="date" id="asof"></label></div></header>
+<main id="app"></main>
+<script>
+const DATA = {"authors":[{"author_id":"AUTH001","name":"Priya Sharma","email":"priya.sharma@email.com","phone":"+91-98765-43210","city":"Mumbai","joined_date":"2023-03-15","books":[{"book_id":"BK001","title":"Whispers of the Ganges","isbn":"978-93-5XXXX-01-1","genre":"Literary Fiction","publication_date":"2023-06-20","status":"Published & Live","mrp":399,"author_royalty_per_copy":35,"total_copies_sold":342,"total_royalty_earned":11970,"royalty_paid":8400,"royalty_pending":3570,"last_royalty_payout_date":"2025-10-15","print_partner":"In-House","available_on":["Amazon India","Flipkart","BookLeaf Store"]},{"book_id":"BK002","title":"The Saffron Diaries","isbn":"978-93-5XXXX-02-8","genre":"Non-Fiction / Memoir","publication_date":"2024-01-10","status":"Published & Live","mrp":450,"author_royalty_per_copy":42,"total_copies_sold":189,"total_royalty_earned":7938,"royalty_paid":7938,"royalty_pending":0,"last_royalty_payout_date":"2025-12-01","print_partner":"In-House","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH002","name":"Rohit Kapoor","email":"rohit.kapoor@email.com","phone":"+91-87654-32109","city":"Delhi","joined_date":"2022-11-08","books":[{"book_id":"BK003","title":"Code & Karma","isbn":"978-93-5XXXX-03-5","genre":"Self-Help / Technology","publication_date":"2023-02-14","status":"Published & Live","mrp":350,"author_royalty_per_copy":30,"total_copies_sold":876,"total_royalty_earned":26280,"royalty_paid":21000,"royalty_pending":5280,"last_royalty_payout_date":"2025-09-01","print_partner":"Repro India","available_on":["Amazon India","Flipkart","Amazon US","BookLeaf Store"]},{"book_id":"BK004","title":"Startup Sutra","isbn":"978-93-5XXXX-04-2","genre":"Business / Entrepreneurship","publication_date":"2024-05-22","status":"Published & Live","mrp":499,"author_royalty_per_copy":48,"total_copies_sold":1203,"total_royalty_earned":57744,"royalty_paid":50000,"royalty_pending":7744,"last_royalty_payout_date":"2025-11-15","print_partner":"In-House","available_on":["Amazon India","Flipkart","Amazon US","Amazon UK","BookLeaf Store"]}]},{"author_id":"AUTH003","name":"Ananya Reddy","email":"ananya.reddy@email.com","phone":"+91-76543-21098","city":"Hyderabad","joined_date":"2024-02-20","books":[{"book_id":"BK005","title":"Between Two Temples","isbn":"978-93-5XXXX-05-9","genre":"Historical Fiction","publication_date":"2024-07-05","status":"Published & Live","mrp":425,"author_royalty_per_copy":38,"total_copies_sold":67,"total_royalty_earned":2546,"royalty_paid":0,"royalty_pending":2546,"last_royalty_payout_date":null,"print_partner":"Epitome Books","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH004","name":"Vikram Joshi","email":"vikram.joshi@email.com","phone":"+91-65432-10987","city":"Pune","joined_date":"2023-07-12","books":[{"book_id":"BK006","title":"Debugging Life","isbn":"978-93-5XXXX-06-6","genre":"Self-Help","publication_date":"2023-11-30","status":"Published & Live","mrp":299,"author_royalty_per_copy":25,"total_copies_sold":534,"total_royalty_earned":13350,"royalty_paid":10000,"royalty_pending":3350,"last_royalty_payout_date":"2025-08-20","print_partner":"In-House","available_on":["Amazon India","Flipkart","BookLeaf Store"]},{"book_id":"BK007","title":"The Last Monsoon","isbn":"978-93-5XXXX-07-3","genre":"Poetry","publication_date":"2024-08-15","status":"Published & Live","mrp":199,"author_royalty_per_copy":15,"total_copies_sold":123,"total_royalty_earned":1845,"royalty_paid":1845,"royalty_pending":0,"last_royalty_payout_date":"2025-12-01","print_partner":"In-House","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH005","name":"Meera Nair","email":"meera.nair@email.com","phone":"+91-54321-09876","city":"Kochi","joined_date":"2023-01-05","books":[{"book_id":"BK008","title":"Cardamom & Chaos","isbn":"978-93-5XXXX-08-0","genre":"Contemporary Fiction","publication_date":"2023-04-18","status":"Published & Live","mrp":375,"author_royalty_per_copy":32,"total_copies_sold":445,"total_royalty_earned":14240,"royalty_paid":14240,"royalty_pending":0,"last_royalty_payout_date":"2025-12-01","print_partner":"Repro India","available_on":["Amazon India","Flipkart","BookLeaf Store"]},{"book_id":"BK009","title":"Letters from Lakshadweep","isbn":"978-93-5XXXX-09-7","genre":"Travel / Non-Fiction","publication_date":"2024-03-01","status":"Published & Live","mrp":550,"author_royalty_per_copy":55,"total_copies_sold":201,"total_royalty_earned":11055,"royalty_paid":8000,"royalty_pending":3055,"last_royalty_payout_date":"2025-10-15","print_partner":"In-House","available_on":["Amazon India","Amazon US","BookLeaf Store"]}]},{"author_id":"AUTH006","name":"Arjun Malhotra","email":"arjun.malhotra@email.com","phone":"+91-43210-98765","city":"Chandigarh","joined_date":"2024-06-01","books":[{"book_id":"BK010","title":"Turban Tales","isbn":"978-93-5XXXX-10-3","genre":"Humor / Essays","publication_date":"2024-09-10","status":"Published & Live","mrp":325,"author_royalty_per_copy":28,"total_copies_sold":88,"total_royalty_earned":2464,"royalty_paid":0,"royalty_pending":2464,"last_royalty_payout_date":null,"print_partner":"In-House","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH007","name":"Sneha Kulkarni","email":"sneha.kulkarni@email.com","phone":"+91-32109-87654","city":"Bangalore","joined_date":"2022-09-18","books":[{"book_id":"BK011","title":"The Algorithm of Love","isbn":"978-93-5XXXX-11-0","genre":"Romance","publication_date":"2022-12-25","status":"Published & Live","mrp":299,"author_royalty_per_copy":25,"total_copies_sold":1567,"total_royalty_earned":39175,"royalty_paid":35000,"royalty_pending":4175,"last_royalty_payout_date":"2025-11-15","print_partner":"Repro India","available_on":["Amazon India","Flipkart","Amazon US","BookLeaf Store"]},{"book_id":"BK012","title":"Ctrl+Alt+Delete My Ex","isbn":"978-93-5XXXX-12-7","genre":"Romance / Humor","publication_date":"2024-02-14","status":"Published & Live","mrp":350,"author_royalty_per_copy":30,"total_copies_sold":723,"total_royalty_earned":21690,"royalty_paid":18000,"royalty_pending":3690,"last_royalty_payout_date":"2025-10-15","print_partner":"In-House","available_on":["Amazon India","Flipkart","BookLeaf Store"]},{"book_id":"BK013","title":"Midnight in Mysore","isbn":"978-93-5XXXX-13-4","genre":"Thriller","publication_date":null,"status":"In Production - Cover Design","mrp":null,"author_royalty_per_copy":null,"total_copies_sold":0,"total_royalty_earned":0,"royalty_paid":0,"royalty_pending":0,"last_royalty_payout_date":null,"print_partner":null,"available_on":[]}]},{"author_id":"AUTH008","name":"Farhan Sheikh","email":"farhan.sheikh@email.com","phone":"+91-21098-76543","city":"Lucknow","joined_date":"2023-10-01","books":[{"book_id":"BK014","title":"Ghazal of the Forgotten","isbn":"978-93-5XXXX-14-1","genre":"Poetry / Urdu Literature","publication_date":"2024-01-26","status":"Published & Live","mrp":250,"author_royalty_per_copy":20,"total_copies_sold":156,"total_royalty_earned":3120,"royalty_paid":3120,"royalty_pending":0,"last_royalty_payout_date":"2025-12-01","print_partner":"Epitome Books","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH009","name":"Kavita Deshmukh","email":"kavita.deshmukh@email.com","phone":"+91-10987-65432","city":"Nagpur","joined_date":"2024-04-10","books":[{"book_id":"BK015","title":"Raising Roots","isbn":"978-93-5XXXX-15-8","genre":"Parenting / Non-Fiction","publication_date":null,"status":"In Production - Typesetting","mrp":null,"author_royalty_per_copy":null,"total_copies_sold":0,"total_royalty_earned":0,"royalty_paid":0,"royalty_pending":0,"last_royalty_payout_date":null,"print_partner":null,"available_on":[]},{"book_id":"BK016","title":"The Nagpur Notebooks","isbn":"978-93-5XXXX-16-5","genre":"Essays / Memoir","publication_date":"2024-11-05","status":"Published & Live","mrp":299,"author_royalty_per_copy":25,"total_copies_sold":34,"total_royalty_earned":850,"royalty_paid":0,"royalty_pending":850,"last_royalty_payout_date":null,"print_partner":"In-House","available_on":["Amazon India","BookLeaf Store"]}]},{"author_id":"AUTH010","name":"Diya Chatterjee","email":"diya.chatterjee@email.com","phone":"+91-09876-54321","city":"Kolkata","joined_date":"2023-05-22","books":[{"book_id":"BK017","title":"Durga’s Daughters","isbn":"978-93-5XXXX-17-2","genre":"Literary Fiction","publication_date":"2023-10-15","status":"Published & Live","mrp":475,"author_royalty_per_copy":45,"total_copies_sold":612,"total_royalty_earned":27540,"royalty_paid":25000,"royalty_pending":2540,"last_royalty_payout_date":"2025-11-15","print_partner":"Repro India","available_on":["Amazon India","Flipkart","Amazon US","BookLeaf Store"]},{"book_id":"BK018","title":"Howrah Nights","isbn":"978-93-5XXXX-18-9","genre":"Crime / Thriller","publication_date":"2025-01-20","status":"Published & Live","mrp":399,"author_royalty_per_copy":35,"total_copies_sold":45,"total_royalty_earned":1575,"royalty_paid":0,"royalty_pending":1575,"last_royalty_payout_date":null,"print_partner":"In-House","available_on":["Amazon India","BookLeaf Store"]}]}]};
+const OVERDUE_DAYS = 90, WINDOW_DAYS = 45, MIN_PAYOUT = 1000, DAY = 864e5;
+const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const day = (s) => (s ? Date.parse(s + 'T00:00:00Z') : null);
+const show = (s) => (s ? new Date(day(s)).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}) : '—');
+let asOf = new Date().toISOString().slice(0, 10), view = {who:'admin', filter:'all', author:null};
+const LOG_KEY = 'bookleaf-log';
+const log = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } };
+const saveLog = (l) => { try { localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch {} };
+
+function bookStatus(b) {
+  if (b.status !== 'Published & Live') return {key:'prod', label:'In production', cls:'grey'};
+  if (b.royalty_pending === 0) return {key:'paid', label:'Paid up', cls:'green'};
+  const t = day(asOf), ref = b.last_royalty_payout_date ? day(b.last_royalty_payout_date) : day(b.publication_date);
+  return (t - ref) / DAY > OVERDUE_DAYS ? {key:'overdue', label:'Overdue', cls:'red'} : {key:'pending', label:'Pending', cls:'yellow'};
+}
+const totals = (a) => a.books.reduce((t, b) => ({earned:t.earned+b.total_royalty_earned, paid:t.paid+b.royalty_paid, pending:t.pending+b.royalty_pending, copies:t.copies+b.total_copies_sold}), {earned:0,paid:0,pending:0,copies:0});
+const authorStatus = (a) => { const s = a.books.map(bookStatus).map((x) => x.key); return ['overdue','pending','paid','prod'].find((k) => s.includes(k)); };
+const badge = (s) => `<span class="badge ${s.cls}">${s.label}</span>`;
+const KEYS = {overdue:{label:'Overdue',cls:'red'},pending:{label:'Pending',cls:'yellow'},paid:{label:'Paid up',cls:'green'},prod:{label:'In production',cls:'grey'}};
+
+function payoutDate() {
+  const t = new Date(asOf + 'T00:00:00Z'), y = t.getUTCFullYear(), ends = [];
+  for (const yr of [y-1, y, y+1]) ends.push(Date.UTC(yr,2,31), Date.UTC(yr,5,30), Date.UTC(yr,8,30), Date.UTC(yr,11,31));
+  const now = +t, last = ends.filter((e) => e <= now).pop();
+  const by = now <= last + WINDOW_DAYS*DAY ? last + WINDOW_DAYS*DAY : ends.find((e) => e > now) + WINDOW_DAYS*DAY;
+  return new Date(by).toISOString().slice(0, 10);
+}
+function summary(a) {
+  const t = totals(a), first = a.name.split(' ')[0];
+  const lines = a.books.map((b) => b.status !== 'Published & Live' ? `- ${b.title}: in production (${b.status.replace('In Production - ','')}), no royalties yet`
+    : `- ${b.title}: ${b.total_copies_sold} copies, earned ${inr(b.total_royalty_earned)}, paid ${inr(b.royalty_paid)}, pending ${inr(b.royalty_pending)} (${bookStatus(b).label})`);
+  const pay = t.pending === 0 ? 'You have no pending royalties right now.'
+    : t.pending < MIN_PAYOUT ? `Your pending amount is below the ${inr(MIN_PAYOUT)} minimum payout, so it rolls over to the next quarter.`
+    : `Your pending royalties are due to be paid by ${show(payoutDate())}.`;
+  return {subject: `Your BookLeaf royalty summary, ${first}`, body: `Hi ${first},\n\nHere is your royalty summary as of ${show(asOf)}.\n\n${lines.join('\n')}\n\nTotal earned: ${inr(t.earned)}\nTotal paid: ${inr(t.paid)}\nTotal pending: ${inr(t.pending)}\n\n${pay}\n\nWarm regards,\nTeam BookLeaf`};
+}
+function send(a) {
+  const l = log(), s = summary(a);
+  l.unshift({id:'req-' + Date.now(), author_id:a.author_id, name:a.name, status:'Success', at:new Date().toISOString(), ...s});
+  saveLog(l); render();
+}
+
+function booksTable(a) {
+  return `<div class="scroll"><table><tr><th>Book</th><th>Stage</th><th class="n">MRP</th><th class="n">Copies</th><th class="n">Earned</th><th class="n">Paid</th><th class="n">Pending</th><th>Last payout</th><th>Status</th></tr>${a.books.map((b) => `<tr>
+<td><b>${esc(b.title)}</b><div class="note">${esc(b.genre)} · ${esc(b.isbn)}</div></td><td>${esc(b.status)}</td><td class="n">${b.mrp ? inr(b.mrp) : '—'}</td>
+<td class="n">${b.total_copies_sold}</td><td class="n">${inr(b.total_royalty_earned)}</td><td class="n">${inr(b.royalty_paid)}</td><td class="n">${inr(b.royalty_pending)}</td>
+<td>${show(b.last_royalty_payout_date)}</td><td>${badge(bookStatus(b))}</td></tr>`).join('')}</table></div>`;
+}
+function authorBody(a, admin) {
+  const t = totals(a);
+  return `<div class="grid"><div class="card"><div class="k">Total earned</div><div class="v">${inr(t.earned)}</div></div><div class="card"><div class="k">Paid</div><div class="v">${inr(t.paid)}</div></div>
+<div class="card"><div class="k">Pending</div><div class="v">${inr(t.pending)}</div></div><div class="card"><div class="k">Copies sold</div><div class="v">${t.copies}</div></div></div>
+<div class="card"><h2>Books</h2>${booksTable(a)}</div>
+${admin ? `<div class="card"><h2>Royalty summary email</h2><p class="note">Preview built from the same figures the n8n workflow uses. The real workflow has Claude word the email and calls back to Bubble; this button just logs a local copy.</p>
+<button class="primary" onclick="send(DATA.authors.find(x=>x.author_id==='${a.author_id}'))">Generate &amp; send summary</button>
+<details><summary class="mute">Preview</summary><pre>${esc(summary(a).body)}</pre></details></div>` : ''}`;
+}
+
+function render() {
+  const who = view.who, app = $('#app');
+  if (who !== 'admin') {
+    const a = DATA.authors.find((x) => x.author_id === who);
+    app.innerHTML = `<h2 style="font-size:22px">${esc(a.name)}</h2><p class="mute">${esc(a.city)} · author since ${show(a.joined_date)}</p>` + authorBody(a, false);
+    return;
+  }
+  if (view.author) {
+    const a = DATA.authors.find((x) => x.author_id === view.author);
+    app.innerHTML = `<a class="back" onclick="view.author=null;render()">← All authors</a><h2 style="font-size:22px;margin-top:8px">${esc(a.name)}</h2><p class="mute">${esc(a.email)} · ${esc(a.phone)} · ${esc(a.city)}</p>` + authorBody(a, true);
+    return;
+  }
+  const rows = DATA.authors.filter((a) => view.filter === 'all' || authorStatus(a) === view.filter);
+  const all = DATA.authors.reduce((t, a) => { const x = totals(a); return {e:t.e+x.earned, p:t.p+x.paid, n:t.n+x.pending}; }, {e:0,p:0,n:0});
+  const l = log();
+  app.innerHTML = `<div class="grid"><div class="card"><div class="k">Authors</div><div class="v">${DATA.authors.length}</div></div><div class="card"><div class="k">Earned</div><div class="v">${inr(all.e)}</div></div>
+<div class="card"><div class="k">Paid</div><div class="v">${inr(all.p)}</div></div><div class="card"><div class="k">Pending</div><div class="v">${inr(all.n)}</div></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h2>Authors</h2><label class="mute">Filter <select onchange="view.filter=this.value;render()">${['all','overdue','pending','paid'].map((f) => `<option value="${f}" ${view.filter===f?'selected':''}>${f[0].toUpperCase()+f.slice(1)}</option>`).join('')}</select></label></div>
+<div class="scroll"><table><tr><th>Author</th><th class="n">Books</th><th class="n">Earned</th><th class="n">Paid</th><th class="n">Pending</th><th>Status</th></tr>${rows.map((a) => { const t = totals(a), s = KEYS[authorStatus(a)]; return `<tr class="click" onclick="view.author='${a.author_id}';render()"><td><b>${esc(a.name)}</b><div class="note">${esc(a.city)}</div></td><td class="n">${a.books.length}</td><td class="n">${inr(t.earned)}</td><td class="n">${inr(t.paid)}</td><td class="n">${inr(t.pending)}</td><td>${badge(s)}</td></tr>`; }).join('') || '<tr><td colspan=6 class="mute">No authors match.</td></tr>'}</table></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h2>Notification log</h2><button onclick="if(confirm('Clear the log?')){saveLog([]);render()}" ${l.length?'':'disabled'}>Clear</button></div>
+${l.length ? `<div class="scroll"><table><tr><th>When</th><th>Author</th><th>Status</th><th>Subject</th></tr>${l.map((r) => `<tr><td>${new Date(r.at).toLocaleString()}</td><td>${esc(r.name)}</td><td><span class="badge green">${r.status}</span></td><td>${esc(r.subject)}<details><summary class="mute">Body</summary><pre>${esc(r.body)}</pre></details></td></tr>`).join('')}</table></div>` : '<p class="mute">Nothing sent yet. Open an author and press Generate &amp; send.</p>'}</div>`;
+}
+$('#who').innerHTML = '<option value="admin">Admin</option>' + DATA.authors.map((a) => `<option value="${a.author_id}">${esc(a.name)} (author)</option>`).join('');
+$('#who').onchange = (e) => { view = {who:e.target.value, filter:'all', author:null}; render(); };
+$('#asof').value = asOf; $('#asof').onchange = (e) => { asOf = e.target.value || asOf; render(); };
+render();
+</script></body></html>

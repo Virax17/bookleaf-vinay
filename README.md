@@ -7,6 +7,7 @@ A Bubble app where authors see their books and royalties, and admins send each a
 | Data model | [bubble-schema.md](bubble-schema.md) | Option sets, data types, privacy rules, import plan |
 | Integration | [bubble-api-steps.md](bubble-api-steps.md) | Bubble API Connector, callback endpoint, Notification Log |
 | Automation | [n8n/](n8n/NOTES.md) | Workflow JSON, its Code-node sources, offline tests |
+| Dashboard | `dashboard/index.html` | Standalone working demo (open by double-click; rebuild with `node scripts/build-dashboard.mjs`) |
 | Seed data | `import/*.csv` | Generated Bubble import files |
 | Test payloads | `import/payloads/*.json` | One webhook request body per author, ready to POST to n8n |
 
