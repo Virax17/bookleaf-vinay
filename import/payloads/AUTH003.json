@@ -1,0 +1,21 @@
+{
+  "request_id": "req-AUTH003",
+  "log_id": "log-AUTH003",
+  "author": {
+    "author_id": "AUTH003",
+    "name": "Ananya Reddy",
+    "books": [
+      {
+        "book_id": "BK005",
+        "title": "Between Two Temples",
+        "stage": "Published & Live",
+        "publication_date": "2024-07-05",
+        "copies_sold": 67,
+        "total_earned": 2546,
+        "total_paid": 0,
+        "total_pending": 2546,
+        "last_payout_date": ""
+      }
+    ]
+  }
+}

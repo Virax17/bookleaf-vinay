@@ -1,0 +1,13 @@
+book_id,author_id,payout_date,amount,note
+BK001,AUTH001,2025-10-15,,Seeded from last_royalty_payout_date; amount unknown
+BK002,AUTH001,2025-12-01,,Seeded from last_royalty_payout_date; amount unknown
+BK003,AUTH002,2025-09-01,,Seeded from last_royalty_payout_date; amount unknown
+BK004,AUTH002,2025-11-15,,Seeded from last_royalty_payout_date; amount unknown
+BK006,AUTH004,2025-08-20,,Seeded from last_royalty_payout_date; amount unknown
+BK007,AUTH004,2025-12-01,,Seeded from last_royalty_payout_date; amount unknown
+BK008,AUTH005,2025-12-01,,Seeded from last_royalty_payout_date; amount unknown
+BK009,AUTH005,2025-10-15,,Seeded from last_royalty_payout_date; amount unknown
+BK011,AUTH007,2025-11-15,,Seeded from last_royalty_payout_date; amount unknown
+BK012,AUTH007,2025-10-15,,Seeded from last_royalty_payout_date; amount unknown
+BK014,AUTH008,2025-12-01,,Seeded from last_royalty_payout_date; amount unknown
+BK017,AUTH010,2025-11-15,,Seeded from last_royalty_payout_date; amount unknown

@@ -1,0 +1,32 @@
+{
+  "request_id": "req-AUTH009",
+  "log_id": "log-AUTH009",
+  "author": {
+    "author_id": "AUTH009",
+    "name": "Kavita Deshmukh",
+    "books": [
+      {
+        "book_id": "BK015",
+        "title": "Raising Roots",
+        "stage": "Typesetting",
+        "publication_date": "",
+        "copies_sold": 0,
+        "total_earned": 0,
+        "total_paid": 0,
+        "total_pending": 0,
+        "last_payout_date": ""
+      },
+      {
+        "book_id": "BK016",
+        "title": "The Nagpur Notebooks",
+        "stage": "Published & Live",
+        "publication_date": "2024-11-05",
+        "copies_sold": 34,
+        "total_earned": 850,
+        "total_paid": 0,
+        "total_pending": 850,
+        "last_payout_date": ""
+      }
+    ]
+  }
+}

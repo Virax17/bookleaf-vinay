@@ -1,0 +1,32 @@
+{
+  "request_id": "req-AUTH002",
+  "log_id": "log-AUTH002",
+  "author": {
+    "author_id": "AUTH002",
+    "name": "Rohit Kapoor",
+    "books": [
+      {
+        "book_id": "BK003",
+        "title": "Code & Karma",
+        "stage": "Published & Live",
+        "publication_date": "2023-02-14",
+        "copies_sold": 876,
+        "total_earned": 26280,
+        "total_paid": 21000,
+        "total_pending": 5280,
+        "last_payout_date": "2025-09-01"
+      },
+      {
+        "book_id": "BK004",
+        "title": "Startup Sutra",
+        "stage": "Published & Live",
+        "publication_date": "2024-05-22",
+        "copies_sold": 1203,
+        "total_earned": 57744,
+        "total_paid": 50000,
+        "total_pending": 7744,
+        "last_payout_date": "2025-11-15"
+      }
+    ]
+  }
+}

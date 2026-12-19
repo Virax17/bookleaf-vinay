@@ -1,0 +1,43 @@
+{
+  "request_id": "req-AUTH007",
+  "log_id": "log-AUTH007",
+  "author": {
+    "author_id": "AUTH007",
+    "name": "Sneha Kulkarni",
+    "books": [
+      {
+        "book_id": "BK011",
+        "title": "The Algorithm of Love",
+        "stage": "Published & Live",
+        "publication_date": "2022-12-25",
+        "copies_sold": 1567,
+        "total_earned": 39175,
+        "total_paid": 35000,
+        "total_pending": 4175,
+        "last_payout_date": "2025-11-15"
+      },
+      {
+        "book_id": "BK012",
+        "title": "Ctrl+Alt+Delete My Ex",
+        "stage": "Published & Live",
+        "publication_date": "2024-02-14",
+        "copies_sold": 723,
+        "total_earned": 21690,
+        "total_paid": 18000,
+        "total_pending": 3690,
+        "last_payout_date": "2025-10-15"
+      },
+      {
+        "book_id": "BK013",
+        "title": "Midnight in Mysore",
+        "stage": "Cover Design",
+        "publication_date": "",
+        "copies_sold": 0,
+        "total_earned": 0,
+        "total_paid": 0,
+        "total_pending": 0,
+        "last_payout_date": ""
+      }
+    ]
+  }
+}

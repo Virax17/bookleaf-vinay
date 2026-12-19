@@ -1,0 +1,32 @@
+{
+  "request_id": "req-AUTH001",
+  "log_id": "log-AUTH001",
+  "author": {
+    "author_id": "AUTH001",
+    "name": "Priya Sharma",
+    "books": [
+      {
+        "book_id": "BK001",
+        "title": "Whispers of the Ganges",
+        "stage": "Published & Live",
+        "publication_date": "2023-06-20",
+        "copies_sold": 342,
+        "total_earned": 11970,
+        "total_paid": 8400,
+        "total_pending": 3570,
+        "last_payout_date": "2025-10-15"
+      },
+      {
+        "book_id": "BK002",
+        "title": "The Saffron Diaries",
+        "stage": "Published & Live",
+        "publication_date": "2024-01-10",
+        "copies_sold": 189,
+        "total_earned": 7938,
+        "total_paid": 7938,
+        "total_pending": 0,
+        "last_payout_date": "2025-12-01"
+      }
+    ]
+  }
+}

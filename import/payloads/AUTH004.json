@@ -1,0 +1,32 @@
+{
+  "request_id": "req-AUTH004",
+  "log_id": "log-AUTH004",
+  "author": {
+    "author_id": "AUTH004",
+    "name": "Vikram Joshi",
+    "books": [
+      {
+        "book_id": "BK006",
+        "title": "Debugging Life",
+        "stage": "Published & Live",
+        "publication_date": "2023-11-30",
+        "copies_sold": 534,
+        "total_earned": 13350,
+        "total_paid": 10000,
+        "total_pending": 3350,
+        "last_payout_date": "2025-08-20"
+      },
+      {
+        "book_id": "BK007",
+        "title": "The Last Monsoon",
+        "stage": "Published & Live",
+        "publication_date": "2024-08-15",
+        "copies_sold": 123,
+        "total_earned": 1845,
+        "total_paid": 1845,
+        "total_pending": 0,
+        "last_payout_date": "2025-12-01"
+      }
+    ]
+  }
+}

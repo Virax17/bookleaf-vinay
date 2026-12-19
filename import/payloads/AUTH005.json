@@ -1,0 +1,32 @@
+{
+  "request_id": "req-AUTH005",
+  "log_id": "log-AUTH005",
+  "author": {
+    "author_id": "AUTH005",
+    "name": "Meera Nair",
+    "books": [
+      {
+        "book_id": "BK008",
+        "title": "Cardamom & Chaos",
+        "stage": "Published & Live",
+        "publication_date": "2023-04-18",
+        "copies_sold": 445,
+        "total_earned": 14240,
+        "total_paid": 14240,
+        "total_pending": 0,
+        "last_payout_date": "2025-12-01"
+      },
+      {
+        "book_id": "BK009",
+        "title": "Letters from Lakshadweep",
+        "stage": "Published & Live",
+        "publication_date": "2024-03-01",
+        "copies_sold": 201,
+        "total_earned": 11055,
+        "total_paid": 8000,
+        "total_pending": 3055,
+        "last_payout_date": "2025-10-15"
+      }
+    ]
+  }
+}
